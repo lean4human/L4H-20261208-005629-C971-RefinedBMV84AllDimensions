@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target assumes d > 0. At d = 0 the empty trace on each side is zero, so including it adds only equality.",
+      "clause": "finite-hermitian-domain",
+      "conclusion": "The universal statement uses arbitrary Hermitian exponents for the specialized trace inequality.",
+      "definitions": "Matrix (Fin d) (Fin d) ℂ gives complex square matrices on the same d-element index set.",
+      "dependencies": "Mathlib provides Fin, complex matrices and IsHermitian, the equality of a matrix and its conjugate transpose.",
+      "hypotheses": "The only matrix hypotheses are IsHermitian for both exponents. No commutativity assumption is imposed.",
+      "nonvacuity": "Zero matrices and positive-dimensional noncommuting Hermitian pairs are admissible, including in dimension two.",
+      "quantifiers": "Every positive natural dimension d and every ordered matrix pair H and K in that dimension are quantified.",
+      "scope_and_credit": "Hägele's equation (1) uses unrestricted finite matrix size and Hermitian exponents. Theorem 1 proves this specialization for d ≤ 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When one count is zero, the recursion gives the unique word using only the other letter.",
+      "clause": "word-index-set",
+      "conclusion": "The recursion gives every word once by its first letter and tail. Choosing the four positions among twelve gives 495.",
+      "definitions": "The recursive branches prefix true or false and decrease the corresponding count. The empty word is the unique base case.",
+      "dependencies": "The target uses Bool lists and no quotient by cyclic permutations or evaluation equivalence.",
+      "hypotheses": "The multiplicities are fixed at eight and four, with no restriction on which slots the letters occupy.",
+      "nonvacuity": "For example the block ordering and the alternating-prefix ordering are both present as different words.",
+      "quantifiers": "The list ranges over all orderings of exactly eight first and four second letters.",
+      "scope_and_credit": "Equation (1) uses the full sum S_{n+m,m} as defined in Section 1. The specialization keeps that word convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity initializes products even in the empty index case. The specified words have length twelve.",
+      "clause": "ordered-product",
+      "conclusion": "Associativity makes the recursive parenthesization equal to the ordinary ordered matrix product.",
+      "definitions": "The evaluator multiplies a leading letter on the left of the evaluated tail and sends the empty word to the matrix identity.",
+      "dependencies": "Mathlib supplies the matrix ring operations and the normed-algebra exponential used in the target.",
+      "hypotheses": "The matrix exponentials are defined for both Hermitian inputs. The evaluator requires only matching square dimensions.",
+      "nonvacuity": "The ordering affects matrix products for general noncommuting exponents, which the domain permits.",
+      "quantifiers": "Each term uses the two matrices exp H and exp K in the order specified by that particular word.",
+      "scope_and_credit": "This is Hägele's ordered-word evaluation after substituting A = exp H and B = exp K.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = 1 the scalars commute and the inequality is equality. Theorem 1 also covers d = 2.",
+      "clause": "lower-inequality",
+      "conclusion": "The trace of exp(8H+4K) is bounded above by the mean word trace, as on the left of equation (1).",
+      "definitions": "The right side divides the sum of real word traces by the positive real number 495. Scalar multiplication on the left is over ℝ.",
+      "dependencies": "The proposition itself imports Mathlib. Lemma 2 supplies the mathematical bridge from the stronger product trace comparison.",
+      "hypotheses": "The target has the same two Hermitian conditions as the paper, including noncommuting inputs.",
+      "nonvacuity": "For H = K = 0 and any positive d both sides equal the ordinary trace d of the identity.",
+      "quantifiers": "Each same-size Hermitian pair in every positive finite dimension is subject to the displayed inequality.",
+      "scope_and_credit": "Daniel Hägele proposed the general lower inequality. The (8,4) case has total degree twelve and minimum count four. Theorem 1 covers d ≤ 2, and Section 7(ii–iii) names other cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word fixed by reversal has real trace itself. The empty matrix has trace zero by the empty sum convention.",
+      "clause": "trace-and-reality",
+      "conclusion": "Reversal is a permutation of the 495 words. Therefore the sum equals its conjugate, and taking real parts preserves the inequality's two real quantities.",
+      "definitions": "Matrix.trace is the sum of diagonal entries. Complex.re is additive and commutes with division by a real scalar.",
+      "dependencies": "Mathlib supplies the complex real part, conjugate transpose and ordinary trace used to express the comparison in ℝ.",
+      "hypotheses": "Real linear combinations and exponentials of Hermitian matrices are Hermitian. Conjugate transpose reverses an ordered product of Hermitian factors.",
+      "nonvacuity": "The factors can fail to commute and the argument only needs reality of the aggregate word trace.",
+      "quantifiers": "Reality applies to the left trace and the whole right-hand average for every admissible pair.",
+      "scope_and_credit": "The real-part representation expresses the paper's comparison of ordinary traces at the exact same parameters.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "997e1e22826d11b60f5773329c18ccd454bb2eb3f463edada79b424eac13765d",
+  "repository": "lean4human/L4H-20261208-005629-C971-RefinedBMV84AllDimensions",
+  "reviewer_operation": "site-review-adgtdYBgk-YxicMCCeJhfWvHNI8PuUzxTR34CzPNeoA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement contains the complete lower inequality of Hägele's equation (1) specialized at (8,4). The clauses cover all positive dimensions, both Hermitian hypotheses, the full word index set, the ordered evaluation and ordinary traces, and the direction of the comparison. The two-sided expression in the paper has a separate upper bound. Theorem 1 and Section 7 explain the source's coverage of the lower bound, and Lemma 2 explains the relevance of the stronger product theorem. Word reversal and Hermitian exponentiation justify the use of real parts.",
+  "source_digest": "3acc5cb69e40153cc5ece2fe6976e1d2e717b8182fe600879b0e6ecc8f74aa99",
+  "target_id": "proposition"
+}

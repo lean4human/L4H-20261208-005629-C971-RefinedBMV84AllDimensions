@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be any positive integer and let $H,K\\in M_d(\\mathbb C)$ be Hermitian.",
+      "id": "finite-hermitian-domain",
+      "lean_fragment": "∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ),\n    0 < d → H.IsHermitian → K.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal W_{8,4}$ be the $\\binom{12}{4}=495$ ordered words with eight first letters and four second letters.",
+      "id": "word-index-set",
+      "lean_fragment": "def hagele84Words : ℕ → ℕ → List (List Bool)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $w(e^H,e^K)$ for the product obtained by substituting $e^H$ and $e^K$ and multiplying in word order.",
+      "id": "ordered-product",
+      "lean_fragment": "| [] => 1\n  | true :: w => A * hagele84Eval A B w\n  | false :: w => B * hagele84Eval A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}\\exp(8H+4K)\\ \\le\\ \\frac{1}{495}\\sum_{w\\in\\mathcal W_{8,4}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)",
+      "id": "lower-inequality",
+      "lean_fragment": "(trace (exp ((8 : ℝ) • H + (4 : ℝ) • K))).re ≤ hagele84MeanTrace (exp H) (exp K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trace is the ordinary, unnormalized matrix trace. The left side is real because $8H+4K$ is Hermitian. Word reversal permutes the words and conjugates their traces, so the average is real.",
+      "id": "trace-and-reality",
+      "lean_fragment": "((hagele84Words 8 4).map fun w => (trace (hagele84Eval A B w)).re).sum / 495",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7d36b6b445d869cfa59c3fb4671d47df7fb80470",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition specializes the lower inequality to eight first and four second letters, uses the complete average over 495 words and quantifies every positive finite dimension.",
+      "credit": "Daniel Hägele proposed the general refinement, recorded as Open Quantum Problems Problem 40 and communicated by R. F. Werner. Equation (1) of arXiv:2611.00129v1 gives the general formula and Theorem 1 covers this specialization up to dimension two. The fixed trureturing source records the product and exponential bounds in all finite dimensions.",
+      "motivation": "The refined Bessis–Moussa–Villani lower bound compares the trace of the exponential of a Hermitian linear combination with the average trace of the corresponding noncommutative words.",
+      "statement": "Let $d$ be any positive integer and let $H,K\\in M_d(\\mathbb C)$ be Hermitian. Let $\\mathcal W_{8,4}$ be the $\\binom{12}{4}=495$ ordered words with eight first letters and four second letters. Write $w(e^H,e^K)$ for the product obtained by substituting $e^H$ and $e^K$ and multiplying in word order. Does\n$$\n\\operatorname{Tr}\\exp(8H+4K)\\ \\le\\ \\frac{1}{495}\\sum_{w\\in\\mathcal W_{8,4}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n$$\nhold for every such pair? The trace is the ordinary, unnormalized matrix trace. The left side is real because $8H+4K$ is Hermitian. Word reversal permutes the words and conjugates their traces, so the average is real.",
+      "title": "The refined Bessis–Moussa–Villani lower bound at (8,4) in every finite dimension"
+    },
+    "zh": {
+      "contribution": "本站命题固定第一类字母八次、第二类字母四次，对全部 495 个有序字取迹的平均，并量化每个正的有限维数。",
+      "credit": "一般精化由 Daniel Hägele 提出，Open Quantum Problems 第 40 题注明由 R. F. Werner 转达。arXiv:2611.00129v1 的式 (1) 给出一般下界，定理 1 覆盖这一特例的维数一和二。固定的 trureturing 源码给出任意有限维数的乘积迹和指数迹两条下界。",
+      "motivation": "精化 Bessis–Moussa–Villani 下界比较厄米矩阵线性组合的指数迹与相应非交换有序乘积的平均迹。",
+      "statement": "设 $d$ 为任意正整数，$H,K\\in M_d(\\mathbb C)$ 为厄米矩阵。令 $\\mathcal W_{8,4}$ 为恰有八个第一类字母和四个第二类字母的 $\\binom{12}{4}=495$ 个有序字。记 $w(e^H,e^K)$ 为将两类字母分别代入 $e^H,e^K$ 后按字的顺序所得的矩阵乘积。是否对每一对这样的矩阵都有\n$$\n\\operatorname{Tr}\\exp(8H+4K)\\ \\le\\ \\frac{1}{495}\\sum_{w\\in\\mathcal W_{8,4}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n$$\n这里 $\\operatorname{Tr}$ 是未归一化的通常矩阵迹。$8H+4K$ 为厄米矩阵，故左侧为实数。反转字序重排求和的各项，并将每项的迹化为其共轭，因此右侧平均值也为实数。",
+      "title": "任意有限维数下精化 Bessis–Moussa–Villani 猜想的 (8,4) 下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-005629-C971-RefinedBMV84AllDimensions",
+  "review_scope": {
+    "boundary_cases": "At dimension zero both empty traces vanish, so the conventional positive-size formulation loses no inequality. Commuting pairs give equality in every dimension, including dimension one.",
+    "correspondence": {
+      "conclusion": "The ordinary trace of exp(8H+4K) is at most the ordinary mean trace of all 495 ordered words in exp H and exp K.",
+      "correspondence": "Prefix recursion enumerates exactly the words contributing to S_{12,4}. The exponent sum has Hermitian exponential, and reversing the words conjugates their traces and leaves the total fixed. The Lean real parts therefore encode the ordinary real-valued comparison.",
+      "definitions": "The target evaluates each ordered Boolean word as a matrix product and divides the summed real traces by the binomial count 495.",
+      "hypotheses": "Every positive natural dimension and both arbitrary same-size complex Hermitian matrices are quantified.",
+      "reviewer": "site-review-adgtdYBgk-YxicMCCeJhfWvHNI8PuUzxTR34CzPNeoA",
+      "scope": "This is a specialization of the general lower bound. Theorem 1 covers positive dimensions one and two for these parameters. Section 7(ii–iii) discusses the three-second-letter method and other earliest uncovered cases. The formal proposition covers every positive finite dimension.",
+      "source_statement": "Section 1, equation (1) and its displayed lower inequality (L_{n,m}) of arXiv:2611.00129v1, at n = 8 and m = 4."
+    },
+    "dependencies": "The frozen proposition imports Mathlib and defines its own word enumeration and mean. Hägele's Lemma 2 gives the implication from the stronger PSD product comparison, and the trureturing adapter uses an independently compiled instance of that implication.",
+    "domains": "Fin d indexes each complex square matrix. The dimension ranges over all positive naturals and each exponent satisfies Matrix.IsHermitian.",
+    "nonvacuity": "The assumptions admit the zero pair in every positive size and noncommuting Hermitian pairs from dimension two onward. Both sides use the same unnormalized trace.",
+    "preparer": "site-publication-7d36b6b445d869cfa59c3fb4671d47df7fb80470",
+    "reviewer": "site-review-adgtdYBgk-YxicMCCeJhfWvHNI8PuUzxTR34CzPNeoA",
+    "source_sha256": "3acc5cb69e40153cc5ece2fe6976e1d2e717b8182fe600879b0e6ecc8f74aa99",
+    "target_digest": "3b2d1481009d83c2e6e882393ba1d012145de4cf5ec2063015e424131aeaa315"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, §1, equation (1) and (Lₙ,ₘ), with n=8 and m=4 (p. 2). Theorem 1 (p. 2), Lemma 2 (p. 3), and §7(ii–iii) (p. 8). Open Quantum Problems, Problem 40, equation (1), lower bound.",
+    "path": "README.md",
+    "prior_credit": "Daniel Hägele proposed the general refinement and proved the lower bound for this bidegree in dimensions at most two in Theorem 1. The trureturing Blueprint at commit 5946c2135a8058501e3e5253290a7f766ae1443c records the all-dimensional product and exponential bounds as Theorems 1.1 and 1.2.",
+    "revision": "7d36b6b445d869cfa59c3fb4671d47df7fb80470",
+    "sha256": "3acc5cb69e40153cc5ece2fe6976e1d2e717b8182fe600879b0e6ecc8f74aa99"
+  },
+  "source_digest": "3acc5cb69e40153cc5ece2fe6976e1d2e717b8182fe600879b0e6ecc8f74aa99",
+  "sources": {
+    "README.md": {
+      "sha256": "3acc5cb69e40153cc5ece2fe6976e1d2e717b8182fe600879b0e6ecc8f74aa99"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix NormedSpace\n\n/-- All ordered words with the given counts of the first and second letters. -/\ndef hagele84Words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hagele84Words 0 b).map (false :: ·)\n  | a + 1, 0 => (hagele84Words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n      (hagele84Words a (b + 1)).map (true :: ·) ++\n        (hagele84Words (a + 1) b).map (false :: ·)\n\n/-- Evaluate the letters in their listed order, with true denoting the first matrix. -/\nnoncomputable def hagele84Eval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hagele84Eval A B w\n  | false :: w => B * hagele84Eval A B w\n\n/-- The real mean trace over the 495 words with counts (8,4). -/\nnoncomputable def hagele84MeanTrace {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  ((hagele84Words 8 4).map fun w => (trace (hagele84Eval A B w)).re).sum / 495\n\n/-- The lower inequality of Hägele's equation (1) at (8,4) in every finite size. -/\ndef Goal : Prop :=\n  ∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ),\n    0 < d → H.IsHermitian → K.IsHermitian →\n      (trace (exp ((8 : ℝ) • H + (4 : ℝ) • K))).re ≤ hagele84MeanTrace (exp H) (exp K)\n\ndef wishpool_target_prop : Prop := Goal\n",
+    "state": "preparing",
+    "target_digest": "3b2d1481009d83c2e6e882393ba1d012145de4cf5ec2063015e424131aeaa315"
+  },
+  "target_id": "proposition"
+}
