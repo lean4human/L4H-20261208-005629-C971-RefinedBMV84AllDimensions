@@ -24,6 +24,30 @@
           "value": "该不等式检验在任意有限矩阵维数下，非交换线性组合的指数迹能否为 495 个有序乘积的平均迹给出下界。"
         }
       },
+      "review": {
+        "boundary_cases": "At dimension zero both empty traces vanish, so the conventional positive-size formulation loses no inequality. Commuting pairs give equality in every dimension, including dimension one.",
+        "correspondence": {
+          "conclusion": "The ordinary trace of exp(8H+4K) is at most the ordinary mean trace of all 495 ordered words in exp H and exp K.",
+          "correspondence": "Prefix recursion enumerates exactly the words contributing to S_{12,4}. The exponent sum has Hermitian exponential, and reversing the words conjugates their traces and leaves the total fixed. The Lean real parts therefore encode the ordinary real-valued comparison.",
+          "definitions": "The target evaluates each ordered Boolean word as a matrix product and divides the summed real traces by the binomial count 495.",
+          "hypotheses": "Every positive natural dimension and both arbitrary same-size complex Hermitian matrices are quantified.",
+          "reviewer": "site-review-adgtdYBgk-YxicMCCeJhfWvHNI8PuUzxTR34CzPNeoA",
+          "scope": "This is a specialization of the general lower bound. Theorem 1 covers positive dimensions one and two for these parameters. Section 7(ii–iii) discusses the three-second-letter method and other earliest uncovered cases. The formal proposition covers every positive finite dimension.",
+          "source_statement": "Section 1, equation (1) and its displayed lower inequality (L_{n,m}) of arXiv:2611.00129v1, at n = 8 and m = 4."
+        },
+        "dependencies": "The frozen proposition imports Mathlib and defines its own word enumeration and mean. Hägele's Lemma 2 gives the implication from the stronger PSD product comparison, and the trureturing adapter uses an independently compiled instance of that implication.",
+        "domains": "Fin d indexes each complex square matrix. The dimension ranges over all positive naturals and each exponent satisfies Matrix.IsHermitian.",
+        "evidence": {
+          "audit_sha256": "d1cdee938a156108127a846236155f0ef2acd3eba8365aeaa0b19ac28656e8b9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "997e1e22826d11b60f5773329c18ccd454bb2eb3f463edada79b424eac13765d"
+        },
+        "nonvacuity": "The assumptions admit the zero pair in every positive size and noncommuting Hermitian pairs from dimension two onward. Both sides use the same unnormalized trace.",
+        "preparer": "site-publication-7d36b6b445d869cfa59c3fb4671d47df7fb80470",
+        "reviewer": "site-review-adgtdYBgk-YxicMCCeJhfWvHNI8PuUzxTR34CzPNeoA",
+        "source_sha256": "3acc5cb69e40153cc5ece2fe6976e1d2e717b8182fe600879b0e6ecc8f74aa99",
+        "target_digest": "3b2d1481009d83c2e6e882393ba1d012145de4cf5ec2063015e424131aeaa315"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "7d36b6b445d869cfa59c3fb4671d47df7fb80470",
         "sha256": "3acc5cb69e40153cc5ece2fe6976e1d2e717b8182fe600879b0e6ecc8f74aa99"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3b2d1481009d83c2e6e882393ba1d012145de4cf5ec2063015e424131aeaa315"
     }
   }
