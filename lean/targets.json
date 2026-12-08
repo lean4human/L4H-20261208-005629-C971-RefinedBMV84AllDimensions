@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-005629-C971-RefinedBMV84AllDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ be any positive integer and let $H,K\\in M_d(\\mathbb C)$ be Hermitian. Let $\\mathcal W_{8,4}$ be the $\\binom{12}{4}=495$ ordered words with eight first letters and four second letters. Write $w(e^H,e^K)$ for the product obtained by substituting $e^H$ and $e^K$ and multiplying in word order. Does\n$$\n\\operatorname{Tr}\\exp(8H+4K)\\ \\le\\ \\frac{1}{495}\\sum_{w\\in\\mathcal W_{8,4}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n$$\nhold for every such pair? The trace is the ordinary, unnormalized matrix trace. The left side is real because $8H+4K$ is Hermitian. Word reversal permutes the words and conjugates their traces, so the average is real.",
+          "title": "The refined Bessis–Moussa–Villani lower bound at (8,4) in every finite dimension",
+          "value": "The inequality tests whether the trace of the exponential of a noncommutative linear combination is a lower bound for the mean over all 495 orderings, with no restriction on the finite matrix size."
+        },
+        "zh": {
+          "statement": "设 $d$ 为任意正整数，$H,K\\in M_d(\\mathbb C)$ 为厄米矩阵。令 $\\mathcal W_{8,4}$ 为恰有八个第一类字母和四个第二类字母的 $\\binom{12}{4}=495$ 个有序字。记 $w(e^H,e^K)$ 为将两类字母分别代入 $e^H,e^K$ 后按字的顺序所得的矩阵乘积。是否对每一对这样的矩阵都有\n$$\n\\operatorname{Tr}\\exp(8H+4K)\\ \\le\\ \\frac{1}{495}\\sum_{w\\in\\mathcal W_{8,4}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n$$\n这里 $\\operatorname{Tr}$ 是未归一化的通常矩阵迹。$8H+4K$ 为厄米矩阵，故左侧为实数。反转字序重排求和的各项，并将每项的迹化为其共轭，因此右侧平均值也为实数。",
+          "title": "任意有限维数下精化 Bessis–Moussa–Villani 猜想的 (8,4) 下界",
+          "value": "该不等式检验在任意有限矩阵维数下，非交换线性组合的指数迹能否为 495 个有序乘积的平均迹给出下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "arXiv:2611.00129v1, §1, equation (1) and (Lₙ,ₘ), with n=8 and m=4 (p. 2). Theorem 1 (p. 2), Lemma 2 (p. 3), and §7(ii–iii) (p. 8). Open Quantum Problems, Problem 40, equation (1), lower bound.",
+        "path": "README.md",
+        "prior_credit": "Daniel Hägele proposed the general refinement and proved the lower bound for this bidegree in dimensions at most two in Theorem 1. The trureturing Blueprint at commit 5946c2135a8058501e3e5253290a7f766ae1443c records the all-dimensional product and exponential bounds as Theorems 1.1 and 1.2.",
+        "revision": "7d36b6b445d869cfa59c3fb4671d47df7fb80470",
+        "sha256": "3acc5cb69e40153cc5ece2fe6976e1d2e717b8182fe600879b0e6ecc8f74aa99"
+      },
+      "state": "preparing",
+      "target_digest": "3b2d1481009d83c2e6e882393ba1d012145de4cf5ec2063015e424131aeaa315"
+    }
+  }
 }
